@@ -5,106 +5,232 @@
   font-weight: 100 900;
   font-display: swap;
 }
+
+/* Palette from the Wasp theme installed in Bér's Obsidian vault. */
 :root {
-  color-scheme: light;
-  --ink: #111111;
-  --paper: #ffffff;
-  --muted: #606060;
-  --gutter: clamp(1.25rem, 5.6vw, 7.5rem);
+  color-scheme: dark;
+  --paper: #242424;
+  --surface: #191919;
+  --surface-raised: #2a2a2a;
+  --ink: #faf2d6;
+  --muted: #bdae93;
+  --accent: #f8c537;
+  --accent-hover: #d49335;
+  --heading: #e8d49a;
+  --border: #3d3d3d;
+  --gutter: clamp(1.25rem, 5.2vw, 5rem);
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 100%;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 body { margin: 0; min-width: 320px; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a:hover { text-decoration-thickness: 1px; }
+::selection { color: var(--surface); background: var(--accent); }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 figure, p, h1, h2 { margin: 0; }
-.wrap { padding-inline: var(--gutter); }
-.skip-link { position: fixed; z-index: 10; top: 1rem; left: 1rem; padding: 1rem; background: white; border: 1px solid; transform: translateY(-200%); }
-.skip-link:focus { transform: none; }
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.65rem; }
-.wordmark { font-size: 1.6rem; font-weight: 750; letter-spacing: -.065em; white-space: nowrap; }
-.site-header nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem); }
-.site-header nav a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .85rem; }
-.site-header nav a:hover, .text-link:hover, .email a:hover, .footer-name:hover { text-decoration: underline; text-underline-offset: .3em; }
-.hero { padding-top: clamp(2rem, 4.2vw, 5rem); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
-.label { font-size: .68rem; font-weight: 550; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5; }
-.hero .label { margin-bottom: 1.7rem; }
-h1 { font-size: clamp(2rem, 4.42vw, 5.5rem); font-weight: 650; line-height: 1.1; letter-spacing: -.057em; }
-h1 span { display: block; }
-.quote-credit { margin-top: 1.25rem; font-size: .8rem; color: var(--muted); }
-.hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-top: 2.2rem; }
-.hero-bottom p { max-width: 35rem; font-size: clamp(.95rem, 1.25vw, 1.15rem); line-height: 1.6; }
-.text-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 44px; font-size: .85rem; white-space: nowrap; }
-.text-link span { font-size: 1.3rem; }
-.landscape { height: clamp(340px, 49vw, 900px); overflow: hidden; background: #394338; }
-.mountains img { object-position: center 57%; }
-.workshop { height: clamp(360px, 48vw, 850px); }
-.workshop img { object-position: center 25%; }
-.mushrooms { height: clamp(340px, 43vw, 760px); }
-.mushrooms img { object-position: center 56%; }
-.section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 10rem); padding-block: clamp(4rem, 8.5vw, 9rem); }
-.section-heading .label { margin-bottom: 1.8rem; }
-h2 { font-size: clamp(2.1rem, 3.6vw, 4.5rem); font-weight: 600; line-height: 1.08; letter-spacing: -.05em; }
-.section-copy { max-width: 36rem; padding-top: 2.9rem; }
-.section-copy p { font-size: clamp(.95rem, 1.1vw, 1.05rem); line-height: 1.75; }
-.section-copy p + p { margin-top: 1.4rem; }
-.section-copy .lead { font-size: clamp(1.14rem, 1.55vw, 1.5rem); font-weight: 500; line-height: 1.45; letter-spacing: -.025em; }
-.section-copy .plainspoken { margin-top: 2rem; font-size: .85rem; font-weight: 550; line-height: 1.65; }
-.contact { padding-block: clamp(4rem, 8.5vw, 9rem); }
-.contact .label { margin-bottom: 1.8rem; }
-.contact h2 { font-size: clamp(2.5rem, 6vw, 7.5rem); }
-.contact-link { display: inline-flex; align-items: center; gap: 3rem; margin-top: 2rem; padding-bottom: .35rem; border-bottom: 1px solid; font-size: clamp(1.5rem, 2.7vw, 3rem); font-weight: 450; letter-spacing: -.035em; }
-.contact-link span { display: inline-block; transition: transform .2s; }
-.contact-link:hover span { transform: translate(4px, -4px); }
-.email { margin-top: 1.1rem; font-size: .9rem; }
-.site-footer { display: flex; justify-content: space-between; align-items: center; gap: 2rem; border-top: 1px solid #dedede; padding-block: 1.6rem; font-size: .65rem; color: var(--muted); line-height: 1.6; }
-.footer-name { font-size: .9rem; color: var(--ink); font-weight: 650; white-space: nowrap; }
-@media (min-width: 1900px) {
-  .wrap { padding-inline: max(var(--gutter), calc((100vw - 1660px) / 2)); }
-}
-@media (max-width: 760px) {
-  .site-header { padding-block: 1rem; }
-  .wordmark { font-size: 1.35rem; }
-  .site-header nav { gap: 1.1rem; }
-  .site-header nav a { font-size: .73rem; }
-  .site-header nav a span { display: none; }
-  .hero { padding-top: 2.3rem; }
-  h1 { font-size: clamp(2rem, 5.8vw, 2.75rem); }
-  h1 span { display: inline; }
-  h1 span::after { content: ' '; }
-  .hero .label { margin-bottom: 1.4rem; }
-  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-top: 1.8rem; }
-  .hero-bottom p { max-width: 27rem; }
-  .landscape { height: 65svh; min-height: 360px; max-height: 620px; }
-  .mountains img { object-position: 49% center; }
-  .workshop img { object-position: 42% center; }
-  .mushrooms { height: 52svh; min-height: 320px; }
-  .mushrooms img { object-position: 37% center; }
-  .section { grid-template-columns: 1fr; gap: 2rem; }
-  .section-heading .label { margin-bottom: 1.25rem; }
-  .section-copy { padding-top: 0; max-width: 34rem; }
-  .site-footer { flex-wrap: wrap; gap: .8rem 2rem; }
-  .site-footer p { order: 3; width: 100%; max-width: 27rem; }
-}
-@media (max-width: 359px) {
-  .site-header { gap: .5rem; }
-  .site-header nav { gap: .75rem; }
-  .wordmark { font-size: 1.15rem; }
-  .site-header nav a { font-size: .68rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
-}
+.wrap { padding-inline: max(var(--gutter), calc((100vw - 1280px) / 2)); }
 
-/* Ryman Eco rendered as vector lettering; the font file stays local. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  left: 1rem;
+  padding: .8rem 1rem;
+  color: var(--surface);
+  background: var(--accent);
+  border-radius: 3px;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 84px;
+  padding-block: 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.wordmark { font-size: 1.5rem; font-weight: 650; letter-spacing: -.055em; white-space: nowrap; }
+.wordmark span { color: var(--accent); }
+.site-header nav { display: flex; align-items: center; gap: clamp(.5rem, 2vw, 2rem); }
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: .875rem;
+  color: var(--muted);
+}
+.site-header nav a:hover { color: var(--accent); background: var(--surface-raised); }
+.site-header nav a[href='#contact'] { color: var(--accent); }
+
+.hero { padding-top: clamp(3rem, 6vw, 6rem); padding-bottom: clamp(3rem, 5vw, 5rem); }
+.label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font: 400 .875rem/1.5 var(--mono);
+  color: var(--accent);
+}
+.label::before { content: ''; width: 1.5rem; height: 1px; background: currentColor; flex-shrink: 0; }
+.hero .label { margin-bottom: 2rem; }
+h1 { font-size: clamp(2.25rem, 5vw, 5.75rem); font-weight: 400; line-height: 1.1; }
+.quote-credit { margin-top: 1.5rem; font: 400 .875rem/1.5 var(--mono); color: var(--muted); }
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+.hero-bottom p { max-width: 37rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.6; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .8rem 1.3rem;
+  flex-shrink: 0;
+  color: var(--surface);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.text-link:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.landscape {
+  height: clamp(340px, 46vw, 780px);
+  max-width: 1760px;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+.mountains img { object-position: center 57%; }
+.workshop { height: clamp(360px, 46vw, 780px); }
+.workshop img { object-position: center 25%; }
+.mushrooms { height: clamp(340px, 40vw, 700px); }
+.mushrooms img { object-position: center 56%; }
+
+.section {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(3rem, 8vw, 8rem);
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+.section-heading .label { margin-bottom: 2rem; }
+h2 { font-size: clamp(2.125rem, 3.6vw, 4rem); font-weight: 400; line-height: 1.15; }
+.section-copy { max-width: 39rem; padding-top: 3.3rem; }
+.section-copy p { font-size: 1rem; line-height: 1.8; }
+.section-copy p + p { margin-top: 1.5rem; }
+.section-copy .lead { font-size: clamp(1.1875rem, 1.55vw, 1.5rem); font-weight: 450; line-height: 1.6; }
+.section-copy .plainspoken {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.about { background: var(--surface); }
+
+.contact { padding-block: clamp(4rem, 8vw, 8rem); }
+.contact .label { margin-bottom: 2rem; }
+.contact h2 { font-size: clamp(2.5rem, 5vw, 6rem); }
+.contact-link {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding: .9rem 1.6rem;
+  color: var(--surface);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.contact-link:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.email, .signal { font-size: 1rem; line-height: 1.7; }
+.email { margin-top: 1.5rem; }
+.email a { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+.signal { margin-top: .5rem; color: var(--muted); }
+.site-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: .75rem 2rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: .8125rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.footer-name { grid-row: span 2; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.site-footer p { grid-column: 2; }
+.site-footer > span { grid-column: 3; grid-row: 1; }
+.footer-name:hover { color: var(--accent); }
+
+/* Keep the existing Ryman Eco lettering and accessible heading text. */
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 .ryman-heading { line-height: 1; }
 img.heading-art { display: block; height: auto; max-width: 100%; object-fit: contain; object-position: left top; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 6rem; }
+  .site-header { min-height: 76px; gap: .5rem; padding-block: .75rem; }
+  .wordmark { font-size: 1.25rem; }
+  .site-header nav { gap: .1rem; }
+  .site-header nav a { padding-inline: .5rem; font-family: inherit; font-size: .875rem; }
+  .hero { padding-top: 2.75rem; }
+  h1 { font-size: clamp(2rem, 6.2vw, 2.8rem); }
+  .hero .label { margin-bottom: 1.75rem; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-top: 2rem; }
+  .landscape { height: 60svh; min-height: 360px; max-height: 600px; }
+  .mountains img { object-position: 49% center; }
+  .workshop img { object-position: 42% center; }
+  .mushrooms { height: 50svh; min-height: 320px; }
+  .mushrooms img { object-position: 37% center; }
+  .section { grid-template-columns: 1fr; gap: 2rem; }
+  .section-heading .label { margin-bottom: 1.5rem; }
+  .section-copy { padding-top: 0; max-width: 36rem; }
+  .contact h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); }
+  .site-footer { grid-template-columns: 1fr auto; gap: 1rem; }
+  .footer-name { grid-column: 1; grid-row: 1; }
+  .site-footer > span { grid-column: 2; grid-row: 1; }
+  .site-footer p { grid-column: 1 / -1; }
+}
+
+@media (max-width: 359px) {
+  .site-header { flex-wrap: wrap; row-gap: .25rem; }
+  .site-header nav { width: 100%; justify-content: space-between; }
+  html { scroll-padding-top: 9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
