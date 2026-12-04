@@ -1,93 +1,58 @@
 <!doctype html>
-<html lang="nl" data-theme="dark">
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bér Engels helpt missiegedreven organisaties met strategie, organisatie en uitvoering. Bevlogen, grondig en recht voor z’n raap.">
-  <meta name="theme-color" content="#242424">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="nl_NL">
-  <meta property="og:title" content="Bér Engels — strategie & organisatie">
-  <meta property="og:description" content="Van een goed idee naar echte impact. Strategie bepalen én in de praktijk brengen, samen met de mensen die het gaan doen.">
-  <meta property="og:url" content="https://www.berengels.nl/">
-  <meta property="og:image" content="https://www.berengels.nl/assets/images/mountains-2200.webp">
-  <link rel="canonical" href="https://www.berengels.nl/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/css/index.css?v=20261202-photos">
-  <script defer src="./assets/js/site.js?v=20261202-workspace"></script>
-  <title>Bér Engels — strategie & organisatie</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="tdm-reservation" content="1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Persoonlijke contactpagina.">
+  <title>Contact</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/contact-sans-ai.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+/* Hallmark · theme: brand (yellow and black by request) · redesign: full · shape: centred rhizome contact sheet · genre: editorial · copy: verbatim
+ * hero: Corridor · nav: none · footer: none · signature: one rhizome precisely centred in the viewport · posture: tonal · surface: absolute · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: E, keep the contact font working when the stylesheet is inlined */
+/* Hallmark · waive 7b · surface: absolute, yellow ink contrasts with black · the user explicitly requested black behind the rhizome contact page */
+@font-face { font-family: ContactCipher; src: url('/assets/fonts/contact-sans-ai.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+:root { color-scheme: dark; --paper: #000000; --ink: #f8c537; --focus: #faf2d6; --body-face: ContactCipher, monospace; --space-xs: .25rem; --space-sm: .75rem; --rhizome-width: min(84vw, 64svh, 590px); --rhizome-height: min(63vw, 48svh, 442.5px); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.contact-page { position: relative; min-height: 100svh; width: 100%; margin: 0; }
+.rhizome { position: absolute; left: 50%; top: 50svh; transform: translate(-50%, -50%); display: block; width: var(--rhizome-width); height: auto; }
+.contact-lines { position: absolute; top: calc(50svh + var(--rhizome-height) / 2 + var(--space-sm)); left: 50%; transform: translateX(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); font-style: normal; }
+.contact-line { display: block; appearance: none; border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: var(--space-sm); min-height: 44px; cursor: pointer; font-family: var(--body-face); font-size: clamp(1rem, 2.4vw, 1.2rem); font-weight: 400; line-height: 1.4; white-space: pre; direction: ltr; unicode-bidi: isolate; }
+.contact-line:hover { text-decoration: underline; text-underline-offset: .3em; }
+.contact-line:active { opacity: .7; }
+.contact-line:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.contact-line:disabled { opacity: .5; cursor: default; }
+@media (max-width: 400px) { .contact-line { padding-inline: var(--space-xs); } }
+@media (max-height: 450px) { :root { --rhizome-width: min(84vw, 44svh); --rhizome-height: min(63vw, 33svh); --space-sm: .5rem; } .contact-line { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#inhoud">Naar de inhoud</a>
-  <div class="workspace">
-    <header class="workspace-header">
-      <a class="brand" href="#strategie">Bér Engels<span aria-hidden="true">.</span></a>
-      <div class="tab-strip"><span class="document-icon" aria-hidden="true"></span><span id="active-page-title">Strategie</span></div>
-      <button class="theme-toggle" type="button" aria-label="Schakel naar het lichte thema" hidden><span class="theme-symbol" aria-hidden="true">☼</span><span id="theme-label">Licht</span></button>
-    </header>
-    <aside class="sidebar" aria-label="Navigatie en contact">
-      <div class="sidebar-intro"><p class="sidebar-heading">Strategie &amp;<br>organisatie</p><p class="sidebar-description">Van een goed idee<br>naar echte impact.</p></div>
-      <nav class="page-nav" aria-label="Hoofdnavigatie">
-        <p class="nav-label">Verken</p>
-        <a href="#strategie" data-nav="strategie" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Strategie</a>
-        <a href="#aanpak" data-nav="aanpak"><span class="nav-icon" aria-hidden="true">≡</span>Aanpak</a>
-        <a href="#over" data-nav="over"><span class="nav-icon" aria-hidden="true">◯</span>Over mij</a>
-        <a href="#contact" data-nav="contact"><span class="nav-icon" aria-hidden="true">@</span>Contact</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <a class="sidebar-mail" href="mailto:website@ber.freedom.nl">Mail me</a>
-        <details class="credits"><summary>Colofon</summary><p>Vormgeving geinspireerd op mijn lievelings-Obsidian en Terminal thema: <a href="https://community.obsidian.md/themes/wasp">Wasp van Santi Younger</a>.</p><p>Lettertypes: Source Code Pro en Inter.</p><p>Fotografie: Michiel Ronde (met een foto van mijn lievelingsbergen), Alina Grubnyak en Florian via Unsplash. Foto groepsgesprek: Michently Siliee voor de NVTC</p></details>
-        <p class="copyright">© 2026 Bér Engels</p>
-      </div>
-    </aside>
-    <main class="pages" id="inhoud" tabindex="-1">
-      <section class="page" id="strategie" data-page="strategie" aria-labelledby="strategy-title">
-        <article class="note">
-          <div class="note-content">
-            <p class="note-kicker">Strategie</p>
-            <h1 id="strategy-title" tabindex="-1">Strategie &amp;<br>organisatie<span class="title-dot">.</span></h1>
-            <p class="intro">Ik help missiegedreven organisaties kiezen waar ze hun tijd, geld en mensen op inzetten. Samen met directeur, team en bestuur werk ik aan een strategie én aan de uitvoering.</p>
-            <blockquote><p>Strategy is how you turn what you have into what you need to get what you want.</p><cite>Marshall Ganz</cite></blockquote>
-            <nav class="note-links" aria-label="Lees verder"><a href="#aanpak"><span aria-hidden="true">[[</span>Aanpak<span aria-hidden="true">]]</span></a><a href="#over"><span aria-hidden="true">[[</span>Over mij<span aria-hidden="true">]]</span></a><a href="#contact"><span aria-hidden="true">[[</span>Contact<span aria-hidden="true">]]</span></a></nav>
-          </div>
-        </article>
-        <figure class="visual-pane mountains"><img src="./assets/images/mountains-2200.webp" srcset="./assets/images/mountains-1000.webp 1000w, ./assets/images/mountains-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 45vw" width="2200" height="1467" alt="Bergtoppen onder grote wolken, met bossen en groene weiden op de voorgrond" fetchpriority="high"><figcaption>Strategie &amp; organisatie</figcaption></figure>
-      </section>
-      <section class="page" id="aanpak" data-page="aanpak" aria-labelledby="approach-title">
-        <article class="note"><div class="note-content">
-          <p class="note-kicker">Aanpak</p><h1 id="approach-title" tabindex="-1">Samen kiezen<br>wat je gaat doen.</h1>
-          <p class="intro">Je organisatie is in korte tijd hard gegroeid. Hoe komen oude rotten en nieuwe collega’s tot een gezamenlijke koers? Of er is flink bezuinigd en je moet kiezen welke activiteiten je afbouwt.</p>
-          <p>Ik begin bij jouw vraag. Samen onderzoeken we wat er speelt, ik lees me grondig in en maak een analyse. Daarna werken we met een brede afspiegeling van het team aan de strategie. Ik werk participatief en gebruik de principes van Deep Democracy.</p>
-          <p>Je krijgt een helder strategisch kader waar team en bestuur achter staan. Ik help het te vertalen naar concrete acties: wat gaan jullie doen en wie pakt wat op? Ook help ik de strategie te vertalen naar een helder verhaal voor bijvoorbeeld financiers. Waar nodig draai ik tijdelijk mee in de organisatie om de plannen uit te voeren.</p>
-          <p class="callout">Zo grondig als het moet,<br>en zo licht als het kan.</p>
-          <nav class="note-links" aria-label="Lees verder"><a href="#contact"><span aria-hidden="true">[[</span>Contact<span aria-hidden="true">]]</span></a></nav>
-        </div></article>
-        <figure class="visual-pane wasp"><img src="./assets/images/wasp-2200.webp" srcset="./assets/images/wasp-1000.webp 1000w, ./assets/images/wasp-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 45vw" width="2200" height="3298" alt="Een wesp van dichtbij op een plant, tegen een groene achtergrond" loading="lazy"><figcaption>Samen kiezen wat je gaat doen.</figcaption></figure>
-      </section>
-      <section class="page" id="over" data-page="over" aria-labelledby="about-title">
-        <article class="note"><div class="note-content">
-          <p class="note-kicker">Over mij</p><h1 id="about-title" tabindex="-1">Van een goed idee<br>naar echte impact.</h1>
-          <p class="intro">Van een woonprotest tot een internationaal muziekfestival organiseren. Van een professionele muziekopnamestudio en piepklein radiostationnetje tot landelijke publiekscampagnes en strategietrajecten runnen.</p>
-          <p>Van communicatiestrategie tot bewegingsbouw en van agile tot sociocratisch. Van een goed idee naar echte impact.</p>
-          <p>Ik help graag nieuwe initiatieven, groepen en individuen met een goed idee maar te weinig strategie, netwerk, ruimte, financiering, bereik of organisatievermogen. Ik help hen al meer dan tien jaar de wereld wat mooier, digitaler, schoner, beter, vrolijker en vooral rechtvaardiger te maken.</p>
-          <p>Ik werk vooral als strategisch adviseur, met een achtergrond in public affairs, (crisis)communicatie en transitiemanagement. Ik werk uitsluitend voor missiegedreven organisaties die een tastbare en blijvende verandering willen bewerkstelligen. Denk aan klimaatorganisaties, mensenrechtenbewegingen en andere CSO’s, vakbonden, culturele instellingen, actiegroepen, burgercoalities, gemeenschappen en coöperaties.</p>
-          <nav class="note-links" aria-label="Lees verder"><a href="#aanpak"><span aria-hidden="true">[[</span>Aanpak<span aria-hidden="true">]]</span></a><a href="#contact"><span aria-hidden="true">[[</span>Contact<span aria-hidden="true">]]</span></a></nav>
-        </div></article>
-        <figure class="visual-pane network"><img src="./assets/images/network-2200.webp" srcset="./assets/images/network-1000.webp 1000w, ./assets/images/network-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 45vw" width="2200" height="1467" alt="Een netwerk van donkere draden en knooppunten tegen een lichte achtergrond" loading="lazy"><figcaption>Van een goed idee naar echte impact.</figcaption></figure>
-      </section>
-      <section class="page" id="contact" data-page="contact" aria-labelledby="contact-title">
-        <article class="note contact-note"><div class="note-content">
-          <p class="note-kicker">Contact</p><h1 id="contact-title" tabindex="-1">Waar worstel<br>jij mee?</h1>
-          <a class="contact-button" href="mailto:website@ber.freedom.nl">Mail me</a>
-          <a class="email" href="mailto:website@ber.freedom.nl">website@ber.freedom.nl</a>
-          <p class="signal">Signal<br><span>0031 6 58 81 53 92</span></p>
-          <nav class="note-links" aria-label="Lees verder"><a href="#strategie"><span aria-hidden="true">[[</span>Strategie<span aria-hidden="true">]]</span></a></nav>
-        </div></article>
-        <figure class="visual-pane workshop contact-visual"><img src="./assets/images/workshop-2048.webp" srcset="./assets/images/workshop-1000.webp 1000w, ./assets/images/workshop-2048.webp 2048w" sizes="(max-width: 900px) 100vw, 45vw" width="2048" height="1366" alt="Een deelnemer licht iets toe tijdens een groepsgesprek" loading="lazy"><figcaption>Zo grondig als het moet,<br>en zo licht als het kan.</figcaption></figure>
-      </section>
-    </main>
-    <footer class="workspace-footer"><span>Bér Engels</span><span>Strategie · Organisatie · Uitvoering</span></footer>
-  </div>
+  <main class="contact-page">
+    <img class="rhizome" src="/assets/images/rhizome-yellow.png" width="1448" height="1086" alt="Rhizoomillustratie in geel op zwart" fetchpriority="high">
+    <address class="contact-lines">
+      <button class="contact-line" type="button" data-action="email" aria-label="E-mailen">@</button>
+      <button class="contact-line" type="button" data-action="phone" aria-label="Bellen">    </button>
+    </address>
+  </main>
+  <script>
+(() => {
+  const actions = {"phone":{"key":35,"bytes":[87,81,41,108,76,75,184,172,158,132,245,239,218,51,40,16]},"email":{"key":200,"bytes":[165,184,131,151,120,114,20,72,53,3,1,234,224,192,246,165,189,155,212,109,110,72,91,43,15,28,172,253,200]}};
+  document.querySelectorAll('[data-action]').forEach(button => {
+    button.addEventListener('click', event => {
+      if (!event.isTrusted) return;
+      const entry = actions[button.dataset.action];
+      const target = String.fromCharCode(...entry.bytes.map((byte, i) => byte ^ ((entry.key + i * 17) & 255)));
+      if (/^(tel:|mailto:)/.test(target)) window.location.assign(target);
+    });
+  });
+})();
+  </script>
 </body>
 </html>
