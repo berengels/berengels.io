@@ -16,13 +16,13 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: E, keep the contact font working when the stylesheet is inlined */
 /* Hallmark · waive 7b · surface: absolute, yellow ink contrasts with black · the user explicitly requested black behind the rhizome contact page */
 @font-face { font-family: ContactCipher; src: url('/assets/fonts/contact-sans-ai-quote.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
-:root { color-scheme: dark; --paper: #000000; --ink: #f8c537; --focus: #faf2d6; --body-face: ContactCipher, monospace; --space-xs: .25rem; --space-cite: .5rem; --space-sm: .75rem; --rhizome-width: min(84vw, 54svh, 590px); --rhizome-height: min(63vw, 40.5svh, 442.5px); }
+:root { color-scheme: dark; --paper: #000000; --root-ink: #88783a; --root-highlight: #c2aa59; --ink: #f8c537; --focus: #faf2d6; --body-face: ContactCipher, monospace; --space-xs: .25rem; --space-cite: .5rem; --space-sm: .75rem; --rhizome-width: min(84vw, 54svh, 590px); --rhizome-height: min(63vw, 40.5svh, 442.5px); }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .contact-page { position: relative; min-height: 100svh; width: 100%; margin: 0; }
 .rhizome { position: absolute; left: 50%; top: 50svh; transform: translate(-50%, -50%); display: block; width: var(--rhizome-width); height: auto; }
-.contact-lines { position: absolute; top: calc(50svh + var(--rhizome-height) / 2 + var(--space-sm)); left: 50%; transform: translateX(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); font-style: normal; width: min(calc(100% - 32px), 760px); text-align: center; width: min(calc(100% - 32px), 760px); text-align: center; }
+.contact-lines { position: absolute; top: calc(50svh + var(--rhizome-height) / 2 + var(--space-sm)); left: 50%; transform: translateX(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); font-style: normal; width: min(calc(100% - 32px), 760px); text-align: center; }
 .contact-line { display: block; appearance: none; border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: var(--space-sm); min-height: 44px; cursor: pointer; font-family: var(--body-face); font-size: clamp(.875rem, 2.4vw, 1.1rem); font-weight: 400; line-height: 1.4; max-width: 100%; text-decoration: none; white-space: normal; overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; }
 .contact-line:hover { text-decoration: underline; text-underline-offset: .3em; }
 .contact-line:active { opacity: .7; }
@@ -39,9 +39,23 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
 .identity strong { font-weight: 700; }
 .identity cite { display: block; margin-top: var(--space-cite); font-size: .875rem; font-style: normal; }
 @media (max-height: 500px) { .name { width: 180px; } .identity { gap: var(--space-xs); width: min(calc(100% - 32px), 900px); } .identity blockquote { font-size: .8125rem; line-height: 1.35; } .identity cite { font-size: .75rem; margin-top: var(--space-xs); } }
+
+.root-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.identity, .contact-lines { z-index: 2; }
+.rhizome { z-index: 1; mix-blend-mode: screen; pointer-events: none; }
+.motion-toggle { position: fixed; right: var(--space-sm); bottom: var(--space-sm); z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--root-highlight); cursor: pointer; }
+.motion-toggle[hidden] { display: none; }
+.motion-toggle svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.motion-toggle .play-icon, .motion-toggle[aria-pressed='true'] .pause-icon { display: none; }
+.motion-toggle[aria-pressed='true'] .play-icon { display: block; }
+.motion-toggle:hover { color: var(--ink); }
+.motion-toggle:active { opacity: .7; }
+.motion-toggle:focus-visible { color: var(--ink); outline: 2px solid var(--focus); outline-offset: 0; }
   </style>
+  <script defer src="/assets/js/roots.js?v=20261204-roots"></script>
 </head>
 <body>
+  <canvas class="root-field" aria-hidden="true"></canvas>
   <main class="contact-page">
     <header class="identity"><h1 class="name" aria-label="Naam"><img src="/assets/headings/name-ryman.png" width="1634" height="338" alt=""></h1><blockquote><p>   <strong></strong>     <strong></strong>    <strong>   </strong></p><cite> </cite></blockquote></header>
     <img class="rhizome" src="/assets/images/rhizome-yellow.png" width="1448" height="1086" alt="Rhizoomillustratie in geel op zwart" fetchpriority="high">
@@ -51,6 +65,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoo
       <button class="contact-line" type="button" data-action="phone" aria-label="Bellen">/    </button>
     </address>
   </main>
+  <button class="motion-toggle" type="button" aria-label="Animatie pauzeren" aria-pressed="false" title="Animatie pauzeren" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14M16 5v14"/><path class="play-icon" d="M8 5l11 7-11 7z"/></svg></button>
+
   <script>
 (() => {
   const actions = {"email":{"key":160,"bytes":[205,208,171,191,144,154,60,96,77,91,57,50,24,24,206,253,213,179,252,133,134,96,115,67,87,36,116,5,16]},"linkedin":{"key":37,"bytes":[77,66,51,40,26,64,164,179,218,201,184,206,157,107,125,79,80,34,62,6,87,233,244,193,146,167,177,223,99,119,81,81,43,49,2,20,250,183,216,200,191,191,155,101,118,75,86,105,54,9,26,229,236,196,210,175,188,154,150,117,12,87,45,121,7,19,235,253,192,222,184,190,136,151,97,86,93,45,54,0,28,232,240,135]},"phone":{"key":35,"bytes":[87,81,41,108,76,75,184,172,158,132,245,239,218,51,40,16]}};
